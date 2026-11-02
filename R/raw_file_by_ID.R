@@ -97,6 +97,10 @@ raw_file_by_id <- function(ID, pkg=NULL, log=FALSE) {
     }
   }
 
+  if (length(path_match) == 0L) {
+    return(NA_character_)
+  }
+
   normalizePath(matches[path_match], winslash = "/", mustWork = FALSE)
 }
 
