@@ -115,14 +115,16 @@ raw_update <- function(paths = c(), fastScan = TRUE, verify=FALSE) {
           if(is.na(d$crc)) {
             # could be file that is not found
             if(!is.na(d$ID2)) {
+              # cat("ID2: ",d$ID2,"-")
               fname = raw_file_by_id(d$ID2)
+              # cat("filename: ", fname,";  ")
               if (file.exists(fname)) {
                 crc_new = raw_getCRC(fname)
                 b <- n1$crc == crc_new
                 old$check[idx2] <- b
                 old$crc[idx2] = crc_new
               } else {
-                warning("File not found for ID: ", ID)
+                warning("File not found in any available path for ID:", d$ID2)
               }
             } else {
               # check whether filenames are the same:
@@ -178,7 +180,7 @@ raw_update <- function(paths = c(), fastScan = TRUE, verify=FALSE) {
         if(length(found_ID)==1L) {
           old$ID[idx] <- df_crc$ID[found_ID]
           old$check[idx] <- TRUE
-          if(old$filesize[idx] != df_crc$size[found_ID]) {
+          if(old$filesize[idx] != df_crc$size[found_ID])   {
             warning("File size inconsistent for ID2: ", old$ID2[idx], " Note: ", old$file[idx], " vs. ", df_crc$filename[found_ID])
           }
         }
