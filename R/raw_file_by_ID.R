@@ -97,16 +97,16 @@ raw_file_by_id <- function(ID, pkg=NULL, log=FALSE) {
     }
   }
 
-  if (length(matches[path_match])>1L) {
-    warning("Duplicate files found for ID: ", ID)
-  }
+  # if (length(matches[path_match])>1L) {
+  #   warning("Duplicate files found for ID: ", ID)
+  # }
 
   # case that file is found, but then file size does not match up.
   if (length(path_match) == 0L) {
     return(NA_character_)
   }
 
-  normalizePath(matches[path_match], winslash = "/", mustWork = FALSE)
+  normalizePath(matches[path_match][1], winslash = "/", mustWork = FALSE)
 }
 
 
