@@ -4,6 +4,7 @@
 * add CRC from legacy rawBase in rawData
 * make sure RCHECK passes
 * use `tools::R_user_dir()` for a project-based root
+* add `raw_read_log()` to read the log files of recently accessed files
 
 # rawdata2 0.3.5
 

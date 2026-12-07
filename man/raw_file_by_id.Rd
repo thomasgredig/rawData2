@@ -4,7 +4,7 @@
 \alias{raw_file_by_id}
 \title{Retrieve a RAW filename by ID}
 \usage{
-raw_file_by_id(ID, pkg = NULL, log = FALSE)
+raw_file_by_id(ID, pkg = NULL, log = NULL)
 }
 \arguments{
 \item{ID}{A numeric catalogue ID or a base64-style \code{ID2} value.}
@@ -18,7 +18,7 @@ The normalized path to the matching file, or \code{NA_character_} when
 the file cannot be found.
 }
 \description{
-Retrieve a RAW filename by ID
+Use \code{options(rawdata2.log = TRUE)} to globally turn on loggin
 }
 \details{
 Each request is appended to \code{RAW_log.txt} in the

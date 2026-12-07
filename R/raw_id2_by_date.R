@@ -23,7 +23,7 @@ raw_id2_by_date <- function(date = Sys.Date()) {
     stop("'date' must be a single Date or 'YYYY-MM-DD' value.")
   }
 
-  log_file <- file.path(dirname(raw_paths_file()), "RAW_log.txt")
+  log_file <- file.path(dirname(raw_paths_file()), FILE_LOG)
   if (!file.exists(log_file)) {
     return(list())
   }

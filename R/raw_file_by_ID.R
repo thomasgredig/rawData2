@@ -1,4 +1,7 @@
 #' Retrieve a RAW filename by ID
+#' @description
+#' Use `options(rawdata2.log = TRUE)` to globally turn on loggin
+#'
 #' @param ID A numeric catalogue ID or a base64-style `ID2` value.
 #' @param pkg package name
 #' @param log Logical; if `TRUE`, append the request to the RAW audit log.
@@ -7,7 +10,14 @@
 #' @details Each request is appended to `RAW_log.txt` in the
 #'  RAWDATA_FOLDER directory with its `ID`, `ID2`, timestamp, and system user.
 #' @export
-raw_file_by_id <- function(ID, pkg=NULL, log=FALSE) {
+raw_file_by_id <- function(ID, pkg=NULL, log=NULL) {
+  if (is.null(log)) {
+    log <- getOption("rawdata2.log", FALSE)
+    # can be turned on globally
+    # options(rawdata2.log = TRUE)   # on
+    # options(rawdata2.log = FALSE)  # off
+  }
+
   match_index <- raw_idxByID(ID, pkg)
   if (!is.null(pkg)) {
     p <- file.path(tools::R_user_dir(pkg,which="data"), RAWDATA_FOLDER)
@@ -129,7 +139,7 @@ raw_file_by_id_append_log <- function(ID, match_index, raw_files) {
     requested_id2 <- as.character(ID)
   }
 
-  log_file <- file.path(dirname(raw_paths_file()), "RAW_log.txt")
+  log_file <- file.path(dirname(raw_paths_file()), FILE_LOG)
   if (!file.exists(log_file)) {
     cat("ID\tID2\ttimestamp\tuser\n", file = log_file)
   }
