@@ -28,6 +28,7 @@ raw_info <-function(ID, pkg=NULL) {
 #' @noRd
 raw_idxByID <- function(ID, pkg=NULL) {
   if (length(ID) != 1L || is.na(ID)) {
+    warning(ID)
     stop("'ID' must be a single non-missing value.")
   }
   if (!is.null(pkg)) {
